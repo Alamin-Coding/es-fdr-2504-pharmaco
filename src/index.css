@@ -3,3 +3,7 @@
  @plugin "daisyui" {
     themes: all;
  }
+
+ body {
+   background: #F7FCF4;
+ }
