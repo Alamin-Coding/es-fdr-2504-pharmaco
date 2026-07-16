@@ -1,8 +1,13 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { Link, Links } from "react-router";
 import Button from "../ui/Button";
+import useAuth from "../../hooks/useAuth";
 
 const Header = () => {
+	const { user, logout } = useAuth();
+	const handleUserLogout = () => {
+		logout();
+	};
 	return (
 		<nav>
 			<div className="max-lg:collapse bg-[#F7FCF4] lg:mb-48 shadow-sm w-full rounded-md">
@@ -39,40 +44,64 @@ const Header = () => {
 					<div className="navbar-center hidden lg:flex">
 						<ul className="menu menu-horizontal px-1">
 							<li>
-								<button>Item 1</button>
+								<Link to="/dashboard">Dashboard</Link>
 							</li>
 						</ul>
 					</div>
 					<div className="navbar-end space-x-3">
-						<Button Tagname="a" href="#" traget="_blank" varient="outline">
-							login
-						</Button>
-						<Button type="button" title="voi nai signup koro">
-							Sign up for free
-						</Button>
-					</div>
-				</div>
+						{!user && (
+							<Fragment>
+								<Button
+									Tagname={Link}
+									to="/login"
+									traget="_blank"
+									varient="outline"
+								>
+									login
+								</Button>
+								<Button type="button" title="voi nai signup koro">
+									Sign up for free
+								</Button>
+							</Fragment>
+						)}
 
-				<div className="collapse-content lg:hidden z-1">
-					<ul className="menu">
-						<li>
-							<button>Item 1</button>
-						</li>
-						<li>
-							<button>Parent</button>
-							<ul>
-								<li>
-									<button>Submenu 1</button>
-								</li>
-								<li>
-									<button>Submenu 2</button>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<button>Item 3</button>
-						</li>
-					</ul>
+						{/* ======= After login UI */}
+						{user && (
+							<div className="dropdown dropdown-end">
+								<div
+									tabIndex={0}
+									role="button"
+									className="btn btn-ghost btn-circle avatar"
+								>
+									<div className="w-10 rounded-full">
+										<img
+											alt="Tailwind CSS Navbar component"
+											src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+										/>
+									</div>
+								</div>
+								<ul
+									tabIndex="-1"
+									className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+								>
+									<li>
+										<a className="justify-between">
+											Profile
+											<span className="badge">New</span>
+										</a>
+									</li>
+									<li>
+										<a>Settings</a>
+									</li>
+									<li>
+										<Button Tagname="button" onClick={handleUserLogout}>
+											Logout
+										</Button>
+									</li>
+								</ul>
+							</div>
+						)}
+					</div>
 				</div>
 			</div>
 		</nav>

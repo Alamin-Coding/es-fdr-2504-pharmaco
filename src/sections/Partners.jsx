@@ -7,9 +7,10 @@ const Partners = () => {
 				<h3 className="text-black">Our Partners</h3>
 			</div>
 			<div className="grid grid-cols-4 gap-5">
-				{partners.map(({ id,image }) => (
-					<PartnerCard key={id} image={image} />
-				))}
+				{partners.map((item) => {
+                    const { id,image }  = item
+                    return <PartnerCard key={id} image={image} />
+                })}
 			</div>
 		</div>
 	);

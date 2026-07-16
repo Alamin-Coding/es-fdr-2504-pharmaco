@@ -1,0 +1,24 @@
+const ChevronRight = ({ className }) => {
+	return (
+		<svg
+			width={9}
+			height={16}
+			viewBox="0 0 9 16"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<path
+				d="M0.899994 0.899902L7.9 7.8999L0.899996 14.8999"
+				stroke="black"
+				strokeWidth="1.8"
+				className={`${className}`}
+				strokeLinecap="round"
+				strokeLinejoin="round"
+			/>
+		</svg>
+	);
+};
+
+export default ChevronRight;
+
+
